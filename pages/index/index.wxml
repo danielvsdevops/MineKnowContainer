@@ -1,0 +1,84 @@
+<view class="page-container">
+  <!-- Hero Section -->
+  <view class="hero-section">
+    <image class="hero-image" src="{{hero.image}}" mode="aspectFill"></image>
+    <view class="hero-overlay">
+      <view class="hero-text-container">
+        <text class="hero-label">{{hero.label}}</text>
+        <text class="hero-title">{{hero.title}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Weekly Review Section -->
+  <view class="section-container">
+    <view class="section-header">
+      <text class="section-title">每周复习打卡</text>
+      <text class="section-subtitle">连续坚持，成为英语小达人</text>
+    </view>
+    <scroll-view class="weekly-scroll" scroll-x="true">
+      <view wx:for="{{weeklyTasks}}" wx:key="day" class="weekly-card {{item.status}}">
+        <view class="check-icon-circle {{item.status === 'active' ? 'orange' : ''}}">
+          <icon type="success" size="24" color="#fff" />
+        </view>
+        <text class="day-text">{{item.day}}</text>
+        <view wx:if="{{item.status !== 'active'}}" class="status-badge">
+          <text class="status-text">{{item.statusText}}</text>
+          <icon type="success_no_circle" size="12" color="#00C800" />
+        </view>
+        <text wx:else class="start-text">{{item.statusText}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Book Recommendation Section -->
+  <view class="section-container">
+    <view class="section-header-row">
+      <text class="section-title">精选绘本推荐</text>
+      <text class="more-text">查看更多</text>
+    </view>
+    <scroll-view class="book-scroll" scroll-x="true">
+      <view wx:for="{{books}}" wx:key="name" class="book-item">
+        <view class="book-cover-container {{item.theme}}">
+          <view class="book-mock-content">
+            <text class="book-mock-title {{item.theme === 'white' ? 'dark' : ''}}">{{item.mockTitle}}</text>
+          </view>
+        </view>
+        <text class="book-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Class Standing Card -->
+  <view class="standing-card">
+    <view class="standing-header">
+      <view>
+        <text class="standing-label">CLASS STANDING</text>
+        <text class="standing-main-title">班级积分动态</text>
+      </view>
+      <view class="total-score-badge">
+        <text class="total-score-label">总分</text>
+        <text class="total-score-value">{{standing.totalScore}}</text>
+      </view>
+    </view>
+
+    <view wx:for="{{standing.students}}" wx:key="name" class="student-item">
+      <view wx:if="{{item.avatarType === 'icon'}}" class="avatar-bg green">
+        <icon type="info" size="20" color="#fff" />
+      </view>
+      <image wx:else class="student-avatar" src="{{item.avatar}}"></image>
+
+      <view class="student-info">
+        <view class="student-name-row">
+          <text class="student-name">{{item.name}}</text>
+          <text class="student-status">{{item.status}}</text>
+        </view>
+        <view class="progress-bar-container">
+          <view class="progress-bar-fill {{item.progress < 50 ? 'pending' : ''}}" style="width: {{item.progress}}%"></view>
+        </view>
+      </view>
+      <text wx:if="{{item.points}}" class="points-earned">{{item.points}}</text>
+      <view wx:else class="heart-icon">❤</view>
+    </view>
+  </view>
+</view>
